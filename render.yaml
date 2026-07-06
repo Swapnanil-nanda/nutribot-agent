@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nutribot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: IBM_CLOUD_API_KEY
+        sync: false
+      - key: IBM_WATSONX_PROJECT_ID
+        sync: false
+      - key: IBM_WATSONX_URL
+        value: https://us-south.ml.cloud.ibm.com
